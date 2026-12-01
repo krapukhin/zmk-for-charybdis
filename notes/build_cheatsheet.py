@@ -25,36 +25,47 @@ OUT = ROOT / "notes/charybdis-cheatsheet.html"
 RUN_OR_RAISE = Path.home() / ".config/run-or-raise/shortcuts.conf"
 
 KEYS = 56
-LAYERS = ["BASE", "MOUSE", "NAV", "NUM", "FUN"]   # какие слои рисуются (по display-name)
-HOLDERS = {"NAV": 50, "NUM": 55, "FUN": 54}        # позиция клавиши-держателя на BASE
+LAYERS = ["BASE", "MOUSE", "SNIPE", "SCROLL", "NAV", "NUM", "FUN"]
+HOLDERS = {"SNIPE": 32, "SCROLL": 33, "NAV": 50, "NUM": 51, "FUN": 54}
 
 # Подпись клавиши на базовом слое — мелко в углу каждой клавиши.
 LEGEND = ("` 1 2 3 4 5 6 7 8 9 0 ⌫ Tab Q W E R T Y U I O P [ Esc A S D F G H J K L ; ' "
           "Shift Z X C V B N M , . / Shift Space Cmd Tab ⌫ Space Alt Язык Enter").split()
+
+MOUSE_CLICKS = {
+    "&mkp RCLK": ("ПКМ", "", "key"), "&mkp LCLK": ("ЛКМ", "", "key"), "&mkp MCLK": ("СКМ", "средняя", "key"),
+}
 
 # Биндинг -> (подпись, подпись мелко, вид). Виды: key | mod | danger | dual:<слой>.
 # LG(x) = Ctrl+x и LC(x) = Super+x на Ubuntu (обмен Ctrl/Win, см. начало keymap).
 LABELS = {
     "BASE": {
         "&mt LCTRL ESC": ("Esc", "Ctrl — держать", "mod"),
+        "&mt LALT TAB": ("Tab", "Alt — держать", "mod"),
+        "&mt LALT LBKT": ("[", "Alt — держать", "mod"),
+        "&mt LCTRL SQT": ("'", "Ctrl — держать", "mod"),
+        "&kp LSHFT": ("Shift", "", "mod"),
+        "&kp RSHFT": ("Shift", "", "mod"),
         "&td_shift_l": ("Shift", "×2 = CAPS", "mod"),
         "&td_shift_r": ("Shift", "×2 = CAPS", "mod"),
         "&kp SPACE": ("Space", "", "key"),
         "&kp LGUI": ("Cmd", "Ctrl в Ubuntu", "mod"),
         "&kp LALT": ("Alt", "", "mod"),
         "&lt 4 TAB": ("Tab", "NAV", "dual:nav"),
-        "&hyper_bspc LS(LA(LC(LGUI))) BSPC": ("⌫", "Hyper", "dual:hyper"),
+        "&hyper_bspc LS(LA(LC(LGUI))) RET": ("Enter", "Hyper", "dual:hyper"),
         "&lt 6 LC(SPACE)": ("Язык", "FUN", "dual:fun"),
-        "&lt 5 RET": ("Enter", "NUM", "dual:num"),
+        "&lt 5 BSPC": ("⌫", "NUM", "dual:num"),
         "&kp GRAVE": ("`", "", "key"), "&kp BSPC": ("⌫", "", "key"), "&kp TAB": ("Tab", "", "key"),
         "&kp LBKT": ("[", "", "key"), "&kp SEMI": (";", "", "key"), "&kp SQT": ("'", "", "key"),
         "&kp COMMA": (",", "", "key"), "&kp DOT": (".", "", "key"), "&kp FSLH": ("/", "", "key"),
     },
     "MOUSE": {
-        "&mkp RCLK": ("ПКМ", "", "key"), "&mkp LCLK": ("ЛКМ", "", "key"), "&mkp MCLK": ("СКМ", "средняя", "key"),
+        **MOUSE_CLICKS,
         "&mo 2": ("Snipe", "держать", "dual:mouse"), "&mo 3": ("Scroll", "держать", "dual:mouse"),
         "&to 0": ("Буквы", "возврат", "key"),
     },
+    "SNIPE": MOUSE_CLICKS,
+    "SCROLL": MOUSE_CLICKS,
     "NAV": {
         "&kp LC(GRAVE)": ("Окна", "Super+`", "key"),
         "&kp LG(PG_UP)": ("← Вкл", "вкладка", "key"), "&kp LG(PG_DN)": ("Вкл →", "вкладка", "key"),
@@ -90,6 +101,7 @@ LABELS = {
 # Команда запуска в run-or-raise -> название в шпаргалке.
 APP_NAMES = {
     "code": "VS Code", "google-chrome": "Chrome", "wezterm": "WezTerm", "dbeaver-ce": "DBeaver",
+    "orca-ide.desktop": "Orca", "chatgpt.desktop": "ChatGPT",
     "claude-desktop": "Claude", "/opt/LOOP/loop-desktop": "LOOP", "/snap/bin/telegram-desktop": "Telegram",
     "nautilus": "Files", "/snap/bin/spotify": "Spotify",
 }

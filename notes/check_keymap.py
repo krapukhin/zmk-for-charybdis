@@ -48,7 +48,7 @@ LETTER_POSITIONS = list(range(13, 23)) + list(range(25, 35)) + list(range(37, 47
 # поэтому именно эта таблица ловит сдвиг слоёв: &lt 4 TAB должен вести в NAV.
 HOLDER_TARGETS = {
     ("BASE", 50): "NAV",
-    ("BASE", 55): "NUM",
+    ("BASE", 51): "NUM",
     ("BASE", 54): "FUN",
     ("MOUSE", 32): "SNIPE",
     ("MOUSE", 33): "SCROLL",

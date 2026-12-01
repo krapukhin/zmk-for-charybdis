@@ -12,7 +12,7 @@ parse_config:
     "&studio_unlock": Studio
     # По умолчанию было бы BASE / toggle, но это возврат на BASE, а не переключатель.
     "&to 0": {t: BASE, h: back}
-    # Половинки hold-tap на 51 и 54. Сами &lt и &hyper_bspc не трогаем,
+    # Половинки hold-tap на 55 и 54. Сами &lt и &hyper_bspc не трогаем,
     # иначе на FUN пропадёт отметка удерживаемой клавиши.
     "&kp LS(LA(LC(LGUI)))": Hyper
     "&kp LC(SPACE)": Lang

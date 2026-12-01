@@ -237,6 +237,11 @@ code { box-shadow: none; }
 .modes td:first-child { font: 600 15px/1.3 var(--f-display); color: var(--layer); white-space: nowrap; }
 .modes td:last-child { color: var(--muted); }
 
+.mouse-layers { border-top: 1px solid var(--line); padding-top: 12px; }
+.mouse-layers summary { cursor: pointer; color: var(--layer); font: 600 16px/1.4 var(--f-display); }
+.mouse-layers summary:focus-visible { outline: 2px solid var(--mouse); outline-offset: 3px; }
+.mouse-layers h3 { margin: 16px 0 8px; font: 600 16px/1.4 var(--f-display); }
+
 .combos { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .combo {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -280,7 +285,7 @@ footer code { font-size: 12px; }
       <a href="#nav" style="--dot: var(--nav)">NAV</a>
       <a href="#fun" style="--dot: var(--fun)">FUN</a>
       <a href="#num" style="--dot: var(--num)">NUM</a>
-      <a href="#combos" style="--dot: var(--faint)">Комбо и Caps Word</a>
+      <a href="#combos" style="--dot: var(--faint)">Комбо</a>
       <a href="#tips" style="--dot: var(--faint)">Тонкости</a>
     </nav>
   </header>
@@ -288,25 +293,24 @@ footer code { font-size: 12px; }
   <section class="plate" id="base">
     <div class="plate-head">
       <h2>Базовый слой</h2><span class="idx">слой 0</span>
-      <p class="how">Буквы печатаются сразу, без задержек. Все слои живут на больших пальцах: <b>тап</b> даёт клавишу, <b>удержание</b> включает слой (подписан цветом под клавишей).</p>
+      <p class="how">Буквы печатаются сразу. У <b>Tab</b>, <b>⌫</b> и <b>Язык</b> под большими пальцами тап даёт обычное действие, а удержание включает слой, подписанный цветом.</p>
     </div>
     <div class="board-wrap"><div class="board base" data-layer="BASE"></div></div>
     <ul class="notes" style="--layer: var(--ink)">
-      <li>Двойной тап <kbd>Shift</kbd> включает Caps Word: <code>my_const</code> → <code>MY_CONST</code>, пробел выключает.</li>
+      <li>Оба <kbd>Shift</kbd> работают как обычные модификаторы. Крайние <kbd>Tab</kbd> и <kbd>[</kbd> дают Alt на удержании, <kbd>Esc</kbd> и <kbd>'</kbd> — Ctrl по прошивке (Super в Ubuntu).</li>
       <li><kbd>Cmd</kbd> на большом пальце в Ubuntu работает как Ctrl: копировать, вставить и всё остальное как на маке.</li>
       <li>Тап <kbd>Язык</kbd> переключает раскладку (в Ubuntu приходит как Super+Space).</li>
-      <li><kbd>Esc</kbd> слева от A: тап даёт Esc, удержание даёт Ctrl <span>(в Ubuntu это Super).</span></li>
     </ul>
   </section>
 
   <section class="plate" id="hyper" style="--layer: var(--hyper)">
     <div class="plate-head">
       <h2>Hyper: приложения</h2><span class="idx">Ctrl+Alt+Shift+Super</span>
-      <p class="how">Держи <b>⌫</b> на правом большом и нажми букву. Если программа открыта, переключает на её окно, если нет, запускает. Работает через расширение GNOME Run or raise.</p>
+      <p class="how">Держи <b>Enter</b> на правом большом и нажми букву. Если программа открыта, переключает на её окно, если нет, запускает. Работает через расширение GNOME Run or raise.</p>
     </div>
     <div class="board-wrap"><div class="board" data-layer="HYPER"></div></div>
     <ul class="notes">
-      <li>Перед Hyper нужна короткая пауза в наборе. Сразу после буквы эта клавиша всегда работает как Backspace.</li>
+      <li>Перед Hyper нужна короткая пауза в наборе. Сразу после буквы эта клавиша работает как Enter.</li>
       <li>Новое приложение: строка в <code>~/.config/run-or-raise/shortcuts.conf</code>, затем выключить и включить расширение.</li>
     </ul>
   </section>
@@ -314,7 +318,7 @@ footer code { font-size: 12px; }
   <section class="plate" id="mouse" style="--layer: var(--mouse)">
     <div class="plate-head">
       <h2>Трекбол и слой мыши</h2><span class="idx">слой 1, сам</span>
-      <p class="how">Слой поднимается сам, как только тронешь шар, и остаётся, пока не нажмёшь <b>Space</b>, <b>Shift</b> или любую букву, кроме H, J, K, L, N. По времени не гаснет.</p>
+      <p class="how">После короткой паузы в наборе тронь шар, чтобы включить MOUSE. <b>Space</b>, <b>Shift</b> и большинство других клавиш возвращают к буквам. <b>H, J, K, L, N</b>, <b>Esc/Ctrl</b>, <b>Cmd</b> и <b>Alt</b> оставляют слой включённым. Таймера у слоя нет.</p>
     </div>
     <div class="board-wrap"><div class="board" data-layer="MOUSE"></div></div>
     <div class="table-wrap">
@@ -325,11 +329,18 @@ footer code { font-size: 12px; }
           <tr><td>Клики</td><td><kbd>H</kbd> <kbd>J</kbd> <kbd>N</kbd>, пока слой поднят</td><td>правая, левая, средняя; держишь J и катишь — перетаскивание</td></tr>
           <tr><td>Буквы</td><td><kbd>Space</kbd> или <kbd>Shift</kbd>, любой из двух</td><td>сразу вернуться к набору; Space не печатает пробел, Shift работает как Shift</td></tr>
           <tr><td>Snipe</td><td>тронуть шар, держать <kbd>K</kbd></td><td>медленный точный курсор; кликать J, не отпуская K</td></tr>
-          <tr><td>Scroll</td><td>тронуть шар, держать <kbd>L</kbd></td><td>шар крутит колесо</td></tr>
+          <tr><td>Scroll</td><td>тронуть шар, держать <kbd>L</kbd></td><td>шар крутит колесо, H/J/N остаются кликами</td></tr>
           <tr style="--layer: var(--nav)"><td>Caret</td><td>держать <kbd>Tab</kbd> на левом большом, потом катить</td><td>шар двигает текстовый курсор; с <kbd>F</kbd> выделяет, с <kbd>D</kbd> прыгает по словам</td></tr>
         </tbody>
       </table>
     </div>
+    <details class="mouse-layers">
+      <summary>Клавиши на слоях SNIPE и SCROLL</summary>
+      <h3>SNIPE · слой 2</h3>
+      <div class="board-wrap"><div class="board" data-layer="SNIPE"></div></div>
+      <h3>SCROLL · слой 3</h3>
+      <div class="board-wrap"><div class="board" data-layer="SCROLL"></div></div>
+    </details>
   </section>
 
   <section class="plate" id="nav" style="--layer: var(--nav)">
@@ -364,15 +375,15 @@ footer code { font-size: 12px; }
   <section class="plate" id="num" style="--layer: var(--num)">
     <div class="plate-head">
       <h2>NUM</h2><span class="idx">слой 5</span>
-      <p class="how">Держи <b>Enter</b> на правом большом. Цифровой блок под левой рукой, модификаторы под правой.</p>
+      <p class="how">Держи <b>⌫</b> на правом большом. Цифровой блок под левой рукой, модификаторы под правой.</p>
     </div>
     <div class="board-wrap"><div class="board" data-layer="NUM"></div></div>
   </section>
 
   <section class="plate" id="combos" style="--layer: var(--ink)">
     <div class="plate-head">
-      <h2>Комбо и Caps Word</h2>
-      <p class="how">Комбо — это две соседние клавиши, нажатые одновременно. Срабатывают после короткой паузы в наборе и только на базовом слое.</p>
+      <h2>Комбо</h2>
+      <p class="how">Комбо срабатывают на базовом слое при одновременном нажатии двух клавиш. Перед символьными комбо нужна короткая пауза в наборе.</p>
     </div>
     <div class="combos">
       <div class="combo"><kbd>U</kbd><span class="plus">+</span><kbd>I</kbd><span class="arrow">→</span><span class="out">-</span></div>
@@ -380,16 +391,15 @@ footer code { font-size: 12px; }
       <div class="combo"><kbd>O</kbd><span class="plus">+</span><kbd>P</kbd><span class="arrow">→</span><span class="out">]</span><span class="what">в русской раскладке «ъ»</span></div>
       <div class="combo"><kbd>[</kbd><span class="plus">+</span><kbd>'</kbd><span class="arrow">→</span><span class="out">\</span><span class="what">в раскладке «Русская» на маке это «ё»</span></div>
       <div class="combo"><kbd>`</kbd><span class="plus">+</span><kbd>⌫</kbd><span class="arrow">→</span><span class="out">Studio</span><span class="what">разблокировать ZMK Studio</span></div>
-      <div class="combo"><kbd>Shift</kbd><span class="plus">×2</span><span class="arrow">→</span><span class="out">ABC</span><span class="what">Caps Word до пробела</span></div>
     </div>
   </section>
 
   <section class="plate" id="tips" style="--layer: var(--ink)">
     <div class="plate-head"><h2>Тонкости</h2></div>
     <ul class="tips">
-      <li><strong>Слои на пальцах</strong><p>NAV, NUM и FUN включаются через 0,2 с удержания или сразу, как только нажмёшь клавишу этого слоя. Для caret большой палец лучше зажать чуть раньше, чем крутить шар.</p></li>
-      <li><strong>Повтор Backspace и Enter</strong><p>После паузы в наборе: тапни и сразу зажми снова, клавиша будет повторяться. Простое удержание включает Hyper или NUM. Сразу после буквы Backspace повторяется и при обычном удержании.</p></li>
-      <li><strong>Слой мыши и буквы</strong><p>После движения шара H, J, K, L и N работают как кнопки мыши, пока не вернёшься к буквам: Space возвращает без пробела, любая другая буква тоже гасит слой и печатается. Shift тоже возвращает и сразу работает как Shift, так что заглавная после мыши печатается правильно. Левый Space надёжнее: правый рядом с шаром, и новое касание шара снова поднимет слой. Shift+клик: сначала зажать Shift, потом тронуть шар.</p></li>
+      <li><strong>Слои на пальцах</strong><p>NAV, NUM и FUN включаются через 0,2 с удержания. Слой сработает раньше, если за это время нажать и отпустить другую клавишу, продолжая держать клавишу слоя. Для caret зажми Tab чуть раньше, чем начнёшь катить шар.</p></li>
+      <li><strong>Повтор Backspace и Enter</strong><p>Тапни и сразу зажми снова, чтобы повторять Backspace или Enter. Простое удержание включает NUM на Backspace и Hyper на Enter. Сразу после буквы Enter повторяется и при обычном удержании.</p></li>
+      <li><strong>Слой мыши и буквы</strong><p>Левый Space надёжнее: правый рядом с шаром, и новое касание может снова поднять MOUSE. Для Shift+клика зажми Shift, выжди короткую паузу, затем тронь шар и нажми <kbd>J</kbd>.</p></li>
       <li><strong>Если курсор странный</strong><p>Ускорение уже есть в прошивке. Ускорение мыши в настройках Ubuntu лучше выключить, иначе их два.</p></li>
     </ul>
   </section>
@@ -397,7 +407,7 @@ footer code { font-size: 12px; }
   <footer>Собрано из <code>config/charybdis.keymap</code> и конфига Run or raise. После правок раскладки пересобрать: <code>python3 notes/build_cheatsheet.py</code></footer>
 </main>
 
-<script type="application/json" id="data">{"legend": ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "⌫", "Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "Esc", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift", "Space", "Cmd", "Tab", "⌫", "Space", "Alt", "Язык", "Enter"], "layers": {"BASE": [["`", "", "key"], ["1", "", "key"], ["2", "", "key"], ["3", "", "key"], ["4", "", "key"], ["5", "", "key"], ["6", "", "key"], ["7", "", "key"], ["8", "", "key"], ["9", "", "key"], ["0", "", "key"], ["⌫", "", "key"], ["Tab", "", "key"], ["Q", "", "key"], ["W", "", "key"], ["E", "", "key"], ["R", "", "key"], ["T", "", "key"], ["Y", "", "key"], ["U", "", "key"], ["I", "", "key"], ["O", "", "key"], ["P", "", "key"], ["[", "", "key"], ["Esc", "Ctrl — держать", "mod"], ["A", "", "key"], ["S", "", "key"], ["D", "", "key"], ["F", "", "key"], ["G", "", "key"], ["H", "", "key"], ["J", "", "key"], ["K", "", "key"], ["L", "", "key"], [";", "", "key"], ["'", "", "key"], ["Shift", "×2 = CAPS", "mod"], ["Z", "", "key"], ["X", "", "key"], ["C", "", "key"], ["V", "", "key"], ["B", "", "key"], ["N", "", "key"], ["M", "", "key"], [",", "", "key"], [".", "", "key"], ["/", "", "key"], ["Shift", "×2 = CAPS", "mod"], ["Space", "", "key"], ["Cmd", "Ctrl в Ubuntu", "mod"], ["Tab", "NAV", "dual:nav"], ["⌫", "Hyper", "dual:hyper"], ["Space", "", "key"], ["Alt", "", "mod"], ["Язык", "FUN", "dual:fun"], ["Enter", "NUM", "dual:num"]], "MOUSE": [["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["ПКМ", "", "key"], ["ЛКМ", "", "key"], ["Snipe", "держать", "dual:mouse"], ["Scroll", "держать", "dual:mouse"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["СКМ", "средняя", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Буквы", "возврат", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Буквы", "возврат", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"]], "NAV": [["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Окна", "Super+`", "key"], ["← Вкл", "вкладка", "key"], ["Вкл →", "вкладка", "key"], ["", "", "trans"], ["", "", "trans"], ["Home", "", "key"], ["PgDn", "", "key"], ["PgUp", "", "key"], ["End", "", "key"], ["⌫ слово", "Ctrl+⌫", "key"], ["Del слово", "Ctrl+Del", "key"], ["", "", "trans"], ["Назад", "VS Code", "key"], ["Alt", "", "mod"], ["Ctrl", "", "mod"], ["Shift", "", "mod"], ["Вперёд", "VS Code", "key"], ["←", "", "key"], ["↓", "", "key"], ["↑", "", "key"], ["→", "", "key"], ["Del", "", "key"], ["", "", "trans"], ["", "", "trans"], ["Окно ←", "половина", "key"], ["Макс", "развернуть", "key"], ["Окно →", "половина", "key"], ["Мон ←", "на левый", "key"], ["Мон →", "на правый", "key"], ["Начало", "файла", "key"], ["← слово", "Ctrl+←", "key"], ["слово →", "Ctrl+→", "key"], ["Конец", "файла", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "held"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"]], "NUM": [["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["[", "", "key"], ["7", "", "key"], ["8", "", "key"], ["9", "", "key"], ["]", "", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], [";", "", "key"], ["4", "", "key"], ["5", "", "key"], ["6", "", "key"], ["=", "", "key"], ["", "", "trans"], ["Shift", "", "mod"], ["Super", "", "mod"], ["Alt", "", "mod"], ["Ctrl", "", "mod"], ["", "", "trans"], ["", "", "trans"], ["~", "", "key"], ["1", "", "key"], ["2", "", "key"], ["3", "", "key"], ["/", "", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["0", "", "key"], ["−", "", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], [".", "", "key"], ["", "", "trans"], ["", "", "held"]], "FUN": [["F1", "", "key"], ["F2", "", "key"], ["F3", "", "key"], ["F4", "", "key"], ["F5", "", "key"], ["F6", "", "key"], ["F7", "", "key"], ["F8", "", "key"], ["F9", "", "key"], ["F10", "", "key"], ["F11", "", "key"], ["F12", "", "key"], ["", "", "trans"], ["BT 0", "профиль", "key"], ["BT 1", "профиль", "key"], ["BT 2", "профиль", "key"], ["BT 3", "профиль", "key"], ["BT 4", "профиль", "key"], ["Prev", "трек", "key"], ["Play", "пауза", "key"], ["Next", "трек", "key"], ["Vol −", "", "key"], ["Vol +", "", "key"], ["PrtSc", "скриншот", "key"], ["", "", "trans"], ["BT ✕", "все пары!", "danger"], ["", "", "trans"], ["BT ✕", "текущий", "key"], ["", "", "trans"], ["BT →", "следующий", "key"], ["Ярк −", "", "key"], ["Ярк +", "", "key"], ["Mute", "", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Boot", "левая пол.", "danger"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Studio", "unlock", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "held"], ["", "", "trans"]]}, "hyper": {"V": "VS Code", "J": "Chrome", "W": "WezTerm", "D": "DBeaver", "C": "Claude", "L": "LOOP", "T": "Telegram", "F": "Files", "S": "Spotify"}}</script>
+<script type="application/json" id="data">{"legend": ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "⌫", "Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "Esc", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift", "Space", "Cmd", "Tab", "⌫", "Space", "Alt", "Язык", "Enter"], "layers": {"BASE": [["`", "", "key"], ["1", "", "key"], ["2", "", "key"], ["3", "", "key"], ["4", "", "key"], ["5", "", "key"], ["6", "", "key"], ["7", "", "key"], ["8", "", "key"], ["9", "", "key"], ["0", "", "key"], ["⌫", "", "key"], ["Tab", "Alt — держать", "mod"], ["Q", "", "key"], ["W", "", "key"], ["E", "", "key"], ["R", "", "key"], ["T", "", "key"], ["Y", "", "key"], ["U", "", "key"], ["I", "", "key"], ["O", "", "key"], ["P", "", "key"], ["[", "Alt — держать", "mod"], ["Esc", "Ctrl — держать", "mod"], ["A", "", "key"], ["S", "", "key"], ["D", "", "key"], ["F", "", "key"], ["G", "", "key"], ["H", "", "key"], ["J", "", "key"], ["K", "", "key"], ["L", "", "key"], [";", "", "key"], ["'", "Ctrl — держать", "mod"], ["Shift", "", "mod"], ["Z", "", "key"], ["X", "", "key"], ["C", "", "key"], ["V", "", "key"], ["B", "", "key"], ["N", "", "key"], ["M", "", "key"], [",", "", "key"], [".", "", "key"], ["/", "", "key"], ["Shift", "", "mod"], ["Space", "", "key"], ["Cmd", "Ctrl в Ubuntu", "mod"], ["Tab", "NAV", "dual:nav"], ["⌫", "NUM", "dual:num"], ["Space", "", "key"], ["Alt", "", "mod"], ["Язык", "FUN", "dual:fun"], ["Enter", "Hyper", "dual:hyper"]], "MOUSE": [["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["ПКМ", "", "key"], ["ЛКМ", "", "key"], ["Snipe", "держать", "dual:mouse"], ["Scroll", "держать", "dual:mouse"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["СКМ", "средняя", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Буквы", "возврат", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Буквы", "возврат", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"]], "SNIPE": [["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["ПКМ", "", "key"], ["ЛКМ", "", "key"], ["", "", "held"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["СКМ", "средняя", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"]], "SCROLL": [["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["ПКМ", "", "key"], ["ЛКМ", "", "key"], ["", "", "trans"], ["", "", "held"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["СКМ", "средняя", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"]], "NAV": [["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Окна", "Super+`", "key"], ["← Вкл", "вкладка", "key"], ["Вкл →", "вкладка", "key"], ["", "", "trans"], ["", "", "trans"], ["Home", "", "key"], ["PgDn", "", "key"], ["PgUp", "", "key"], ["End", "", "key"], ["⌫ слово", "Ctrl+⌫", "key"], ["Del слово", "Ctrl+Del", "key"], ["", "", "trans"], ["Назад", "VS Code", "key"], ["Alt", "", "mod"], ["Ctrl", "", "mod"], ["Shift", "", "mod"], ["Вперёд", "VS Code", "key"], ["←", "", "key"], ["↓", "", "key"], ["↑", "", "key"], ["→", "", "key"], ["Del", "", "key"], ["", "", "trans"], ["", "", "trans"], ["Окно ←", "половина", "key"], ["Макс", "развернуть", "key"], ["Окно →", "половина", "key"], ["Мон ←", "на левый", "key"], ["Мон →", "на правый", "key"], ["Начало", "файла", "key"], ["← слово", "Ctrl+←", "key"], ["слово →", "Ctrl+→", "key"], ["Конец", "файла", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "held"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"]], "NUM": [["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["[", "", "key"], ["7", "", "key"], ["8", "", "key"], ["9", "", "key"], ["]", "", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], [";", "", "key"], ["4", "", "key"], ["5", "", "key"], ["6", "", "key"], ["=", "", "key"], ["", "", "trans"], ["Shift", "", "mod"], ["Super", "", "mod"], ["Alt", "", "mod"], ["Ctrl", "", "mod"], ["", "", "trans"], ["", "", "trans"], ["~", "", "key"], ["1", "", "key"], ["2", "", "key"], ["3", "", "key"], ["/", "", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["0", "", "key"], ["−", "", "key"], ["", "", "trans"], ["", "", "held"], ["", "", "trans"], [".", "", "key"], ["", "", "trans"], ["", "", "trans"]], "FUN": [["F1", "", "key"], ["F2", "", "key"], ["F3", "", "key"], ["F4", "", "key"], ["F5", "", "key"], ["F6", "", "key"], ["F7", "", "key"], ["F8", "", "key"], ["F9", "", "key"], ["F10", "", "key"], ["F11", "", "key"], ["F12", "", "key"], ["", "", "trans"], ["BT 0", "профиль", "key"], ["BT 1", "профиль", "key"], ["BT 2", "профиль", "key"], ["BT 3", "профиль", "key"], ["BT 4", "профиль", "key"], ["Prev", "трек", "key"], ["Play", "пауза", "key"], ["Next", "трек", "key"], ["Vol −", "", "key"], ["Vol +", "", "key"], ["PrtSc", "скриншот", "key"], ["", "", "trans"], ["BT ✕", "все пары!", "danger"], ["", "", "trans"], ["BT ✕", "текущий", "key"], ["", "", "trans"], ["BT →", "следующий", "key"], ["Ярк −", "", "key"], ["Ярк +", "", "key"], ["Mute", "", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Boot", "левая пол.", "danger"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["Studio", "unlock", "key"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "trans"], ["", "", "held"], ["", "", "trans"]]}, "hyper": {"V": "VS Code", "J": "Chrome", "W": "WezTerm", "D": "DBeaver", "A": "Orca", "C": "ChatGPT", "L": "LOOP", "T": "Telegram", "F": "Files", "S": "Spotify"}}</script>
 <script>
 (function () {
   var D = JSON.parse(document.getElementById('data').textContent);
@@ -420,7 +430,7 @@ footer code { font-size: 12px; }
       var p = legend.indexOf(letter);
       if (p >= 0) cells[p] = [D.hyper[letter], '', 'key'];
     });
-    cells[51] = ['', '', 'held'];
+    cells[55] = ['', '', 'held'];
     return cells;
   }
 
@@ -456,7 +466,7 @@ footer code { font-size: 12px; }
         s.textContent = sub;
         cap.appendChild(s);
       }
-      cap.title = cls === 'trans' ? legend[p] + ': как на базовом слое' : legend[p] + ': ' + [main, sub].filter(Boolean).join(' · ');
+      cap.title = cls === 'trans' ? legend[p] + ': действие с нижнего активного слоя' : legend[p] + ': ' + [main, sub].filter(Boolean).join(' · ');
       halves[at[0]].appendChild(cap);
     });
     board.setAttribute('role', 'img');

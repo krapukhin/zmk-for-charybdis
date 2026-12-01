@@ -6,6 +6,16 @@ ZMK firmware configuration for the **Charybdis 4x6** split ergonomic keyboard wi
 
 **Layout cheatsheet (in Russian):** https://krapukhin.github.io/zmk-for-charybdis/
 
+**Local layout editor:** run `python3 tools/keymap-editor.py` from this checkout and open
+<http://127.0.0.1:8765/>. The first run downloads a pinned copy of
+[Custom Keymap](https://github.com/Kit-314/customkeymap) (MIT). The editor loads the current
+Charybdis keymap and geometry on startup and opens BASE. The buttons above the keyboard
+switch layers, and **Текст .keymap** opens the source. **Сохранить .keymap** writes the displayed
+project keymap to `config/charybdis.keymap` on disk, without a commit. If the file changed on
+disk after you opened the editor, download your draft before refreshing the page.
+Pull the branch before editing. After saving, run `python3 notes/check_keymap.py` and review
+`git diff -- config/charybdis.keymap` before committing.
+
 ---
 
 ## Pointer Acceleration
@@ -33,7 +43,7 @@ Quadratic keeps the multiplier near the middle value well past the low threshold
 
 Sub-pixel accumulation prevents precision loss on small deltas, and speed is calculated as counts/ms (delta / time between polls) for stable behavior regardless of polling rate.
 
-**Power curve.** `CONFIG_PMW3610_ACCEL_CURVE_POWER=y` uses `mult = max * (speed / high) ^ exp`, limited to a floor and `max`. It has no zones and no stable middle: the multiplier grows at every speed. This build uses it (`POWER_EXP=85`, `POWER_MIN_MULT=10`, `HIGH_SPEED=880`, `MAX_MULT=700`). `max` scales the whole power curve, so to change only the ceiling also recompute `high`. To go back to zones, set `CONFIG_PMW3610_ACCEL_CURVE_QUADRATIC=y` and restore the two values shown below for `HIGH_SPEED` and `MAX_MULT`.
+**Power curve.** `CONFIG_PMW3610_ACCEL_CURVE_POWER=y` uses `mult = max * (speed / high) ^ exp`, limited to a floor and `max`. The published builds use `POWER_EXP=85`, `POWER_MIN_MULT=2`, `REST_DT_MS=41`, `HIGH_SPEED=880` and `MAX_MULT=700`. To change only the ceiling, adjust `high` along with `max`. To go back to zones, select `CONFIG_PMW3610_ACCEL_CURVE_QUADRATIC=y` and restore the values of `HIGH_SPEED` and `MAX_MULT` below. [Speed measurements and curve comparison](trackball_speed_research.md).
 
 **Zone curve settings** in [`charybdis_right.conf`](config/boards/shields/charybdis/charybdis_right.conf):
 
