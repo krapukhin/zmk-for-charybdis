@@ -13,7 +13,7 @@ layers:
   - '9'
   - '0'
   - BSPC
-  - TAB
+  - {t: TAB, h: LALT}
   - Q
   - W
   - E
@@ -24,7 +24,7 @@ layers:
   - I
   - O
   - P
-  - '['
+  - {t: '[', h: LALT}
   - {t: ESC, h: LCTRL}
   - A
   - S
@@ -36,8 +36,8 @@ layers:
   - K
   - L
   - ;
-  - ''''
-  - Shift
+  - {t: '''', h: LCTRL}
+  - LSHFT
   - Z
   - X
   - C
@@ -48,15 +48,15 @@ layers:
   - ','
   - .
   - /
-  - Shift
+  - RSHFT
   - SPACE
   - LGUI
   - {t: TAB, h: NAV}
-  - {t: BSPC, h: Hyper}
+  - {t: BSPC, h: NUM}
   - SPACE
   - LALT
   - {t: Lang, h: FUN}
-  - {t: RET, h: NUM}
+  - {t: RET, h: Hyper}
   MOUSE:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -337,11 +337,11 @@ layers:
   - '0'
   - '-'
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {type: held}
   - {t: ▽, type: trans}
   - .
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   FUN:
   - F1
   - F2
